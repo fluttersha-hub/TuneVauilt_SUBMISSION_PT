@@ -1,0 +1,683 @@
+{
+	"info": {
+		"_postman_id": "tunevault-collection-2026",
+		"name": "TuneVault REST API",
+		"description": "Koleksi endpoint REST API TuneVault (Sistem Manajemen Koleksi Lagu, Album & Catatan Lirik Favorit)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"item": [
+		{
+			"name": "01. Auth",
+			"item": [
+				{
+					"name": "Register Akun",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"amiw\",\n  \"email\": \"amimir@tunevault.com\",\n  \"password\": \"bobosambildengarlagu\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Akun",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"const res = pm.response.json();",
+									"if (res && res.data && res.data.token) {",
+									"    pm.environment.set(\"token\", res.data.token);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"amimir@tunevault.com\",\n  \"password\": \"bobosambildengarlagu\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "02. Artists",
+			"item": [
+				{
+					"name": "Tambah Artis (LNGSHOT)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"LNGSHOT\",\n  \"genre\": \"K-Pop\",\n  \"country\": \"South Korea\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/artists",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"artists"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Tambah Artis (Nadhif Basalamah)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Nadhif Basalamah\",\n  \"genre\": \"Indo Pop\",\n  \"country\": \"Indonesia\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/artists",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"artists"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Tambah Artis (Clairo)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Clairo\",\n  \"genre\": \"Indie Pop\",\n  \"country\": \"United States\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/artists",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"artists"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Semua Artis",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/artists",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"artists"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ubah Artis",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"LNGSHOT\",\n  \"genre\": \"K-Pop, Hip-Hop\",\n  \"country\": \"South Korea\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/artists/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"artists",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Hapus Artis",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/artists/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"artists",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "03. Albums",
+			"item": [
+				{
+					"name": "Tambah Album (LNGSHOT)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"artist_id\": 1,\n  \"title\": \"SHOT CALLERS\",\n  \"release_year\": 2026,\n  \"release_type\": \"EP\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/albums",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"albums"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Tambah Album (Nadhif Basalamah)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"artist_id\": 2,\n  \"title\": \"Nadhif\",\n  \"release_year\": 2024,\n  \"release_type\": \"Album\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/albums",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"albums"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Tambah Album (Clairo)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"artist_id\": 3,\n  \"title\": \"Immunity\",\n  \"release_year\": 2019,\n  \"release_type\": \"Album\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/albums",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"albums"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Semua Album per Artis",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/artists/1/albums",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"artists",
+								"1",
+								"albums"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ubah Album",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"artist_id\": 1,\n  \"title\": \"SHOT CALLERS\",\n  \"release_year\": 2026,\n  \"release_type\": \"Debut EP\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/albums/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"albums",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Hapus Album",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/albums/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"albums",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "04. Songs",
+			"item": [
+				{
+					"name": "Tambah Lagu - Never Let Go",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"album_id\": 1,\n  \"title\": \"Never Let Go\",\n  \"duration\": \"03:17\",\n  \"rating\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/songs",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"songs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Tambah Lagu - penjaga hati",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"album_id\": 2,\n  \"title\": \"penjaga hati\",\n  \"duration\": \"04:20\",\n  \"rating\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/songs",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"songs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Tambah Lagu - Bags",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"album_id\": 3,\n  \"title\": \"Bags\",\n  \"duration\": \"04:20\",\n  \"rating\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/songs",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"songs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Semua Lagu per Album",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/albums/1/songs",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"albums",
+								"1",
+								"songs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ubah Lagu",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"album_id\": 1,\n  \"title\": \"Never Let Go\",\n  \"duration\": \"03:13\",\n  \"rating\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/songs/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"songs",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Hapus Lagu",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/songs/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"songs",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "05. Song Notes",
+			"item": [
+				{
+					"name": "Tambah Catatan - Never Let Go",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"song_id\": 1,\n  \"lyric_quote\": \"Take my hand and don't you run away, I'll be on your way\",\n  \"personal_note\": \"Vibe lagunya ngena banget\",\n  \"mood\": \"Chill\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/song-notes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"song-notes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Tambah Catatan - penjaga hati",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"song_id\": 2,\n  \"lyric_quote\": \"Karena bersamamu semua terasa indah, Gundah gulana hatiku t'lah hancur sirna\",\n  \"personal_note\": \"Part yang bikin nyanyi teriak\",\n  \"mood\": \"Romantic\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/song-notes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"song-notes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Tambah Catatan - Bags",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"song_id\": 3,\n  \"lyric_quote\": \"Can you see me? I'm waiting for the right time I can't read you, but if you want, the pleasure's all mine\",\n  \"personal_note\": \"Bisa on repeat lagu ini 67 kali (relate banh)\",\n  \"mood\": \"Melancholic\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/song-notes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"song-notes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Semua Catatan per Lagu",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/songs/1/notes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"songs",
+								"1",
+								"notes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ubah Catatan Lagu",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"song_id\": 1,\n  \"lyric_quote\": \"It's 2 a.m, you and I, Used to talk until the morning\",\n  \"personal_note\": \"Song Of The Year dari album EP SHOT CALLERS\",\n  \"mood\": \"Emotional\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/song-notes/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"song-notes",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Hapus Catatan Lagu",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/song-notes/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"song-notes",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
